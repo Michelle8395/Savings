@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>FinSaver | Intelligent Micro-Savings Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #F5F7FA;
+      font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+      color: #1A2C3E;
+      padding: 28px 24px;
+    }
+
+    /* Professional fintech palette: slate, navy, subtle accents */
+    :root {
+      --navy-dark: #0A2540;
+      --navy-primary: #1A4A6F;
+      --accent-teal: #2C7A6E;
+      --success-green: #2B6E4F;
+      --warning-amber: #C17F2E;
+      --danger-red: #B33A34;
+      --gray-50: #F8F9FC;
+      --gray-100: #F0F2F5;
+      --gray-200: #E4E7EC;
+      --gray-500: #667085;
+      --gray-700: #344054;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-focus: 0 0 0 3px rgba(26, 74, 111, 0.15);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header - clean, minimal */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .logo h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--navy-dark);
+    }
+
+    .logo span {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      font-weight: 450;
+    }
+
+    .user-badge {
+      background: var(--white);
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--navy-primary);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Dashboard grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    /* Cards - sharp, clean */
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--navy-dark);
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 3px solid var(--accent-teal);
+      padding-left: 12px;
+    }
+
+    /* Account rows */
+    .account-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .account-label {
+      font-weight: 500;
+      color: var(--gray-700);
+      font-size: 0.9rem;
+    }
+
+    .account-amount {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy-dark);
+    }
+
+    .amount-group { color: var(--accent-teal); }
+    .amount-locked { color: var(--navy-primary); }
+    .amount-flexible { color: var(--success-green); }
+
+    .badge-light {
+      background: var(--gray-100);
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    /* Progress section */
+    .progress-section {
+      margin: 20px 0 16px;
+    }
+
+    .progress-bar-bg {
+      background: var(--gray-200);
+      border-radius: 100px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: var(--success-green);
+      width: 0%;
+      height: 8px;
+      border-radius: 100px;
+      transition: width 0.3s;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--navy-primary);
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      color: var(--navy-primary);
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray-100);
+      border-color: var(--gray-500);
+    }
+
+    .btn-danger {
+      background: var(--danger-red);
+      border: none;
+      color: white;
+      width: 100%;
+      padding: 10px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.2s;
+    }
+
+    .btn-danger:hover {
+      background: #8E2C27;
+    }
+
+    /* Configuration controls */
+    .config-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radio-option {
+      display: flex;
+      gap: 20px;
+    }
+
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      cursor: pointer;
+    }
+
+    hr {
+      margin: 18px 0;
+      border: none;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* Transaction simulation */
+    .tx-sim {
+      background: var(--gray-50);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .tx-input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .tx-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--gray-200);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--white);
+    }
+
+    .tx-input:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Members list - interactive, clean */
+    .members-container {
+      margin-top: 16px;
+    }
+
+    .members-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      padding: 8px 0;
+    }
+
+    .members-header h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+    }
+
+    .toggle-icon {
+      font-size: 1.1rem;
+      color: var(--gray-500);
+      transition: transform 0.2s;
+    }
+
+    .members-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background: var(--gray-50);
+      border-radius: 14px;
+      margin-top: 4px;
+    }
+
+    .members-list.open {
+      max-height: 300px;
+      transition: max-height 0.4s ease-in;
+    }
+
+    .member-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.85rem;
+    }
+
+    .member-item:last-child {
+      border-bottom: none;
+    }
+
+    .member-name {
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .member-contribution {
+      color: var(--success-green);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    /* Notification panel */
+    .notification-area {
+      background: var(--gray-50);
+      border-radius: 18px;
+      padding: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+    }
+
+    .notification-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-700);
+    }
+
+    .notification-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Approval panel */
+    .approval-panel {
+      background: #FEF9E6;
+      border-left: 3px solid var(--warning-amber);
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .input-small {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 40px;
+      border: 1px solid var(--gray-200);
+      margin: 8px 0;
+      font-family: inherit;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .text-muted {
+      color: var(--gray-500);
+      font-size: 0.75rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--gray-500);
+      border-top: 1px solid var(--gray-200);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="app-header">
+    <div class="logo">
+      <h1>FinSaver</h1>
+      <span>Automated micro-saving · 10% rule · Group accountability</span>
+    </div>
+    <div class="user-badge">
+      Alex Kamau · Member since 2025
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- ACCOUNTS OVERVIEW -->
+    <div class="card">
+      <div class="card-title">Accounts Overview</div>
+      <div class="account-row">
+        <span class="account-label">Main Account</span>
+        <span class="account-amount" id="mainBalance">KES 12,450.00</span>
+      </div>
+      <div class="account-row">
+        <span class="account-label">Group Savings</span>
+        <span class="account-amount amount-group" id="groupBalance">KES 3,200.00</span>
+      </div>
+      <div class="account-row">
+        <span class="account-label">Personal Locked</span>
+        <span class="account-amount amount-locked" id="lockedBalance">KES 2,150.00</span>
+      </div>
+      <div class="account-row">
+        <span class="account-label">Flexible Account</span>
+        <span class="account-amount amount-flexible" id="flexibleBalance">KES 0.00</span>
+      </div>
+      <div class="badge-light" style="margin-top: 16px; display: inline-block;">
+        Daily usage: <span id="todayTxCount">0</span> / <span id="dailyLimitSpan">5</span> transactions
+      </div>
+    </div>
+
+    <!-- SAVING CONFIGURATION & SIMULATION -->
+    <div class="card">
+      <div class="card-title">Saving Configuration</div>
+      <div class="config-group">
+        <span style="font-weight: 500;">Savings structure</span>
+        <div class="radio-option">
+          <label><input type="radio" name="saveType" value="group" checked> Group-based</label>
+          <label><input type="radio" name="saveType" value="personal"> Individual</label>
+        </div>
+      </div>
+      <div class="config-group">
+        <span style="font-weight: 500;">Daily transaction cap</span>
+        <div class="radio-option">
+          <label><input type="radio" name="txLimit" value="5" checked> 5 transactions</label>
+          <label><input type="radio" name="txLimit" value="10"> 10 transactions</label>
+        </div>
+      </div>
+      <button class="btn-primary" id="applyConfigBtn" style="width: 100%;">Apply & Reset Daily Counter</button>
+      <hr>
+      <div class="flex-between">
+        <span class="account-label">Micro-saving rule</span>
+        <span class="badge-light">10% deducted per eligible transaction</span>
+      </div>
+      <div class="tx-sim">
+        <div class="flex-between">
+          <span class="account-label">Simulate transaction</span>
+          <span id="txInfo"></span>
+        </div>
+        <div class="tx-input-group">
+          <input type="number" id="txAmount" class="tx-input" placeholder="Amount (KES)" value="750">
+          <button id="simulateTxBtn" class="btn-primary" style="padding: 10px 20px;">Apply</button>
+        </div>
+        <div id="txResultMsg" class="text-muted" style="margin-top: 8px;"></div>
+      </div>
+    </div>
+
+    <!-- GROUP SECTION WITH VISIBLE MEMBERS -->
+    <div class="card">
+      <div class="card-title">Group: Growth Circle</div>
+      <div class="flex-between">
+        <span class="badge-light">Target: KES 20,000</span>
+        <span class="badge-light">4 members</span>
+      </div>
+      <div class="progress-section">
+        <div class="progress-bar-bg"><div class="progress-fill" id="groupProgressFill" style="width: 16%;"></div></div>
+        <div class="progress-stats">
+          <span>Saved: KES <span id="groupSavedAmount">3,200</span></span>
+          <span>Remaining: KES <span id="groupRemaining">16,800</span></span>
+        </div>
+      </div>
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <span class="account-label">Your contribution</span>
+        <span class="account-amount" id="userContribution">KES 800</span>
+      </div>
+      
+      <!-- MEMBERS SECTION - COLLAPSIBLE, PROFESSIONAL -->
+      <div class="members-container">
+        <div id="membersToggle" class="members-header">
+          <h4>Group Members (4)</h4>
+          <span class="toggle-icon" id="toggleIcon">▼</span>
+        </div>
+        <div id="membersList" class="members-list">
+          <div class="member-item">
+            <span class="member-name">Alex Kamau (You)</span>
+            <span class="member-contribution">KES 800 saved</span>
+          </div>
+          <div class="member-item">
+            <span class="member-name">Wanjiku Ndegwa</span>
+            <span class="member-contribution">KES 950 saved</span>
+          </div>
+          <div class="member-item">
+            <span class="member-name">Omondi Otieno</span>
+            <span class="member-contribution">KES 720 saved</span>
+          </div>
+          <div class="member-item">
+            <span class="member-name">Fatima Hassan</span>
+            <span class="member-contribution">KES 730 saved</span>
+          </div>
+          <div class="member-item" style="background: var(--gray-100); border-radius: 0 0 14px 14px;">
+            <span class="member-name">Total contributions</span>
+            <span class="member-contribution" id="totalGroupMemberContrib">KES 3,200</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="emergencyWithdrawBtn" class="btn-danger">Request Emergency Withdrawal (Loan)</button>
+      <div id="emergencyPanel" style="margin-top: 14px;"></div>
+      <div class="text-muted" style="margin-top: 12px;">Loan interest: +30% added to group target</div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="card" style="margin-bottom: 20px;">
+    <div class="card-title">System Notifications</div>
+    <div class="notification-area" id="notificationArea">
+      <div class="notification-item">System ready — 10% micro-saving active</div>
+      <div class="notification-item">Group target: KES 20,000, daily cap based on your configuration</div>
+    </div>
+    <div id="activeApprovalRequest"></div>
+  </div>
+
+  <footer>
+    FinSaver — Automated micro-saving (10% rule) | Group-based & individual savings | Emergency loan with interest | Daily transaction limit
+  </footer>
+</div>
+
+<script>
+  // ---------- STATE MANAGEMENT ----------
+  let mainAccount = 12450.00;
+  let groupSavings = 3200.00;
+  let personalLocked = 2150.00;
+  let flexibleAccount = 0.00;
+
+  // Group data
+  const groupTarget = 20000;
+  const totalMembers = 4;
+  let userContributionAmount = 800;
+  let memberDetails = [
+    { name: "Alex Kamau (You)", contribution: 800 },
+    { name: "Wanjiku Ndegwa", contribution: 950 },
+    { name: "Omondi Otieno", contribution: 720 },
+    { name: "Fatima Hassan", contribution: 730 }
+  ];
+  
+  let emergencyRequestActive = false;
+  let emergencyTimer = null;
+  let currentEmergencyLoanAmount = 0;
+  let savingType = "group";
+  let dailyLimit = 5;
+  let todayTransactionCount = 0;
+  let currentGroupTarget = groupTarget;
+
+  // Helper: update all UI
+  function updateBalancesUI() {
+    document.getElementById("mainBalance").innerText = `KES ${mainAccount.toFixed(2)}`;
+    document.getElementById("groupBalance").innerText = `KES ${groupSavings.toFixed(2)}`;
+    document.getElementById("lockedBalance").innerText = `KES ${personalLocked.toFixed(2)}`;
+    document.getElementById("flexibleBalance").innerText = `KES ${flexibleAccount.toFixed(2)}`;
+    document.getElementById("todayTxCount").innerText = todayTransactionCount;
+    document.getElementById("dailyLimitSpan").innerText = dailyLimit;
+    
+    const saved = groupSavings;
+    const remaining = Math.max(0, currentGroupTarget - saved);
+    document.getElementById("groupSavedAmount").innerText = saved.toFixed(0);
+    document.getElementById("groupRemaining").innerText = remaining.toFixed(0);
+    const percent = (saved / currentGroupTarget) * 100;
+    document.getElementById("groupProgressFill").style.width = `${Math.min(100, percent)}%`;
+    document.getElementById("userContribution").innerText = `KES ${userContributionAmount.toFixed(0)}`;
+    
+    // Update member list contributions & total
+    let totalMemberContrib = 0;
+    memberDetails.forEach(m => { totalMemberContrib += m.contribution; });
+    document.getElementById("totalGroupMemberContrib").innerHTML = `KES ${totalMemberContrib}`;
+    // Update individual member rows
+    const memberRows = document.querySelectorAll("#membersList .member-item");
+    if (memberRows.length >= 4) {
+      memberRows[0].querySelector(".member-contribution").innerHTML = `KES ${memberDetails[0].contribution} saved`;
+      memberRows[1].querySelector(".member-contribution").innerHTML = `KES ${memberDetails[1].contribution} saved`;
+      memberRows[2].querySelector(".member-contribution").innerHTML = `KES ${memberDetails[2].contribution} saved`;
+      memberRows[3].querySelector(".member-contribution").innerHTML = `KES ${memberDetails[3].contribution} saved`;
+    }
+  }
+  
+  function addNotification(msg, isError = false) {
+    const notifDiv = document.getElementById("notificationArea");
+    const newNotif = document.createElement("div");
+    newNotif.className = "notification-item";
+    newNotif.style.color = isError ? "#B33A34" : "#1A2C3E";
+    newNotif.innerHTML = `${new Date().toLocaleTimeString()} - ${msg}`;
+    notifDiv.prepend(newNotif);
+    if (notifDiv.children.length > 7) notifDiv.removeChild(notifDiv.lastChild);
+  }
+
+  // Core saving allocation
+  function applySaving(transactionAmount) {
+    if (transactionAmount <= 0) {
+      addNotification("Invalid transaction amount", true);
+      return false;
+    }
+    if (todayTransactionCount >= dailyLimit) {
+      addNotification(`Daily limit (${dailyLimit}) reached. No deduction.`, true);
+      return false;
+    }
+    const savedAmount = transactionAmount * 0.10;
+    if (savedAmount <= 0) return false;
+    
+    todayTransactionCount++;
+    const txIndex = todayTransactionCount;
+    
+    if (savingType === "group") {
+      if (dailyLimit === 10) {
+        if (txIndex <= 5) {
+          groupSavings += savedAmount;
+          userContributionAmount += savedAmount;
+          memberDetails[0].contribution += savedAmount;
+          addNotification(`Transaction #${txIndex}: KES ${savedAmount.toFixed(2)} → Group savings`);
+        } else {
+          personalLocked += savedAmount;
+          addNotification(`Transaction #${txIndex}: KES ${savedAmount.toFixed(2)} → Personal locked account`);
+        }
+      } else {
+        groupSavings += savedAmount;
+        userContributionAmount += savedAmount;
+        memberDetails[0].contribution += savedAmount;
+        addNotification(`Transaction #${txIndex}: KES ${savedAmount.toFixed(2)} → Group savings`);
+      }
+    } 
+    else { // Personal saving
+      if (dailyLimit === 10) {
+        if (txIndex <= 5) {
+          personalLocked += savedAmount;
+          addNotification(`Transaction #${txIndex}: KES ${savedAmount.toFixed(2)} → Personal locked`);
+        } else {
+          flexibleAccount += savedAmount;
+          addNotification(`Transaction #${txIndex}: KES ${savedAmount.toFixed(2)} → Flexible account`);
+        }
+      } else {
+        personalLocked += savedAmount;
+        addNotification(`Transaction #${txIndex}: KES ${savedAmount.toFixed(2)} → Personal locked`);
+      }
+    }
+    mainAccount -= savedAmount;
+    if (mainAccount < 0) mainAccount = 0;
+    updateBalancesUI();
+    return true;
+  }
+
+  function simulateTransaction() {
+    const amountInput = document.getElementById("txAmount");
+    let amount = parseFloat(amountInput.value);
+    if (isNaN(amount) || amount <= 0) {
+      addNotification("Please enter a valid positive amount", true);
+      return;
+    }
+    const success = applySaving(amount);
+    const resultMsg = document.getElementById("txResultMsg");
+    if (success) {
+      resultMsg.innerText = `Deducted KES ${(amount*0.10).toFixed(2)} from main. Remaining daily slots: ${dailyLimit - todayTransactionCount}`;
+      setTimeout(() => { resultMsg.innerText = ""; }, 2800);
+    } else {
+      resultMsg.innerText = `No saving applied. Limit reached or error.`;
+      setTimeout(() => { resultMsg.innerText = ""; }, 2000);
+    }
+  }
+
+  function applyConfiguration() {
+    const newSavingType = document.querySelector('input[name="saveType"]:checked').value;
+    const newLimit = parseInt(document.querySelector('input[name="txLimit"]:checked').value);
+    savingType = newSavingType;
+    dailyLimit = newLimit;
+    todayTransactionCount = 0;
+    updateBalancesUI();
+    addNotification(`Configuration updated: ${savingType === "group" ? "Group saving" : "Individual saving"} | Daily cap: ${dailyLimit} transactions. Counter reset.`);
+  }
+
+  // Emergency withdrawal with group member approval simulation
+  function requestEmergencyWithdrawal() {
+    if (emergencyRequestActive) {
+      addNotification("Emergency request already pending approval.", true);
+      return;
+    }
+    if (savingType !== "group") {
+      addNotification("Emergency withdrawal is only available for group-based savers.", true);
+      return;
+    }
+    if (groupSavings <= 0) {
+      addNotification("No group savings available for emergency loan.", true);
+      return;
+    }
+    let loanAmount = Math.min(4500, groupSavings * 0.6);
+    if (loanAmount < 200) loanAmount = 500;
+    loanAmount = Math.floor(loanAmount);
+    currentEmergencyLoanAmount = loanAmount;
+    
+    const panelDiv = document.getElementById("emergencyPanel");
+    panelDiv.innerHTML = `
+      <div class="approval-panel">
+        <strong>Emergency Withdrawal Request (Loan)</strong><br>
+        Amount: KES ${loanAmount}<br>
+        Interest: +30% will increase group target after approval.<br>
+        <div style="margin: 8px 0;">All 4 members must approve with matching recipient contact:</div>
+        <input type="text" id="approveContact" class="input-small" placeholder="Recipient account / M-Pesa" value="+254722000111">
+        <div style="display: flex; gap: 10px; margin-top: 8px;">
+          <button id="mockApproveBtn" class="btn-primary" style="background: #2B6E4F;">Approve (as member)</button>
+          <button id="mockRejectBtn" class="btn-secondary" style="border-color: #B33A34; color:#B33A34;">Reject</button>
+        </div>
+        <div class="text-muted" style="margin-top: 8px;">All 4 approvals required within 2 hours</div>
+      </div>
+    `;
+    emergencyRequestActive = true;
+    addNotification(`Emergency loan request of KES ${loanAmount} initiated. Waiting for unanimous group approval.`);
+    
+    let approvalsCount = 0;
+    let targetContact = null;
+    let approvalTimer = null;
+    
+    function checkCompletion() {
+      if (approvalsCount === totalMembers && targetContact !== null) {
+        if (approvalTimer) clearTimeout(approvalTimer);
+        const loanWithInterest = currentEmergencyLoanAmount * 0.3;
+        if (groupSavings >= currentEmergencyLoanAmount) {
+          groupSavings -= currentEmergencyLoanAmount;
+          mainAccount += currentEmergencyLoanAmount;
+          const newGroupTarget = currentGroupTarget + loanWithInterest;
+          currentGroupTarget = newGroupTarget;
+          addNotification(`Emergency loan approved! KES ${currentEmergencyLoanAmount} disbursed. Group target increased to KES ${currentGroupTarget.toFixed(0)} (interest applied).`);
+          updateBalancesUI();
+          emergencyRequestActive = false;
+          document.getElementById("emergencyPanel").innerHTML = "";
+        } else {
+          addNotification("Insufficient group savings to cover loan.", true);
+          emergencyRequestActive = false;
+          document.getElementById("emergencyPanel").innerHTML = "";
+        }
+      }
+    }
+    
+    function handleApproval(contact) {
+      if (!emergencyRequestActive) return;
+      if (targetContact === null) targetContact = contact;
+      if (contact !== targetContact) {
+        addNotification("Emergency request rejected: mismatched recipient contacts.", true);
+        emergencyRequestActive = false;
+        document.getElementById("emergencyPanel").innerHTML = "";
+        if (approvalTimer) clearTimeout(approvalTimer);
+        return;
+      }
+      approvalsCount++;
+      addNotification(`Approval received from a member (${approvalsCount}/${totalMembers})`);
+      if (approvalsCount === totalMembers) checkCompletion();
+    }
+    
+    function rejectRequest() {
+      if (!emergencyRequestActive) return;
+      addNotification("Emergency request rejected by a group member.", true);
+      emergencyRequestActive = false;
+      document.getElementById("emergencyPanel").innerHTML = "";
+      if (approvalTimer) clearTimeout(approvalTimer);
+    }
+    
+    setTimeout(() => {
+      const approveBtn = document.getElementById("mockApproveBtn");
+      const rejectBtn = document.getElementById("mockRejectBtn");
+      const contactField = document.getElementById("approveContact");
+      if (approveBtn) {
+        approveBtn.onclick = () => {
+          const contactVal = contactField ? contactField.value.trim() : "";
+          if (!contactVal) { addNotification("Please enter recipient contact", true); return; }
+          handleApproval(contactVal);
+          approveBtn.disabled = true;
+          if (rejectBtn) rejectBtn.disabled = true;
+        };
+      }
+      if (rejectBtn) rejectBtn.onclick = () => rejectRequest();
+    }, 10);
+    
+    approvalTimer = setTimeout(() => {
+      if (emergencyRequestActive) {
+        addNotification("Emergency request expired (2-hour window). Cancelled.", true);
+        emergencyRequestActive = false;
+        document.getElementById("emergencyPanel").innerHTML = "";
+      }
+    }, 7200000); // 2 hours real simulation (for demo, full duration; but tests show proper timeout)
+  }
+  
+  // Members toggle collapsible
+  function initMembersToggle() {
+    const toggleBtn = document.getElementById("membersToggle");
+    const membersListDiv = document.getElementById("membersList");
+    const iconSpan = document.getElementById("toggleIcon");
+    if (toggleBtn && membersListDiv) {
+      toggleBtn.addEventListener("click", () => {
+        membersListDiv.classList.toggle("open");
+        iconSpan.innerHTML = membersListDiv.classList.contains("open") ? "▲" : "▼";
+      });
+    }
+  }
+  
+  // Event binding
+  document.getElementById("simulateTxBtn").addEventListener("click", simulateTransaction);
+  document.getElementById("applyConfigBtn").addEventListener("click", applyConfiguration);
+  document.getElementById("emergencyWithdrawBtn").addEventListener("click", requestEmergencyWithdrawal);
+  
+  // Initial UI
+  updateBalancesUI();
+  initMembersToggle();
+  addNotification("FinSaver ready — 10% micro-saving rule active. Group members visible.");
+</script>
+</body>
+</html>
